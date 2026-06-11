@@ -1,0 +1,77 @@
+/* ============================================
+   Article Preview Card Component - CSS
+   ============================================ */
+
+/* --- CSS Custom Properties (Variables) --- */
+:root {
+  /* Card container */
+  --card-bg: #ffffff;
+  --card-border-radius: 8px;
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --card-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.15);
+  --card-max-width: 360px;
+  --card-transition-duration: 0.3s;
+
+  /* Card image */
+  --card-image-height: 200px;
+  --card-image-object-fit: cover;
+
+  /* Card title */
+  --card-title-font-size: 1.25rem;
+  --card-title-color: #1a1a1a;
+  --card-title-font-weight: 600;
+  --card-title-line-height: 1.4;
+  --card-title-margin-bottom: 8px;
+
+  /* Card summary */
+  --card-summary-font-size: 0.875rem;
+  --card-summary-color: #666666;
+  --card-summary-line-height: 1.6;
+  --card-summary-max-lines: 3;
+
+  /* Spacing */
+  --card-padding: 16px;
+}
+
+/* --- .card --- */
+.card {
+  max-width: var(--card-max-width);
+  background-color: var(--card-bg);
+  border-radius: var(--card-border-radius);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  transition: box-shadow var(--card-transition-duration) ease;
+}
+
+.card:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* --- .card-image --- */
+.card-image {
+  width: 100%;
+  height: var(--card-image-height);
+  object-fit: var(--card-image-object-fit);
+  display: block;
+}
+
+/* --- .card-title --- */
+.card-title {
+  font-size: var(--card-title-font-size);
+  font-weight: var(--card-title-font-weight);
+  color: var(--card-title-color);
+  line-height: var(--card-title-line-height);
+  margin: var(--card-padding) var(--card-padding) var(--card-title-margin-bottom);
+}
+
+/* --- .card-summary --- */
+.card-summary {
+  font-size: var(--card-summary-font-size);
+  color: var(--card-summary-color);
+  line-height: var(--card-summary-line-height);
+  margin: 0 var(--card-padding) var(--card-padding);
+  display: -webkit-box;
+  -webkit-line-clamp: var(--card-summary-max-lines);
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
