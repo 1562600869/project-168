@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Article Preview Card - Demo</title>
+  <link rel="stylesheet" href="card.css">
+  <style>
+    /* Demo page layout styles (not part of the component) */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f6f8;
+      padding: 48px 24px;
+    }
+    .demo-container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .demo-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .demo-header h1 {
+      font-size: 28px;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+    }
+    .demo-header p {
+      font-size: 16px;
+      color: #666;
+    }
+    .demo-section {
+      margin-bottom: 56px;
+    }
+    .demo-section h2 {
+      font-size: 20px;
+      color: #333;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #0066ff;
+      display: inline-block;
+    }
+    .demo-section > p {
+      color: #555;
+      margin: 12px 0 20px;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    /* Code block styles */
+    .code-block {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 20px 24px;
+      border-radius: 8px;
+      font-family: "SF Mono", "Fira Code", Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+    .code-block .tag    { color: #569cd6; }
+    .code-block .attr   { color: #9cdcfe; }
+    .code-block .string { color: #ce9178; }
+    .code-block .comment{ color: #6a9955; }
+  </style>
+</head>
+<body>
+  <div class="demo-container">
+    <!-- Header -->
+    <div class="demo-header">
+      <h1>Article Preview Card Component</h1>
+      <p>CSS class name usage demo — .card / .card-image / .card-title / .card-summary</p>
+    </div>
+
+    <!-- Section 1: Basic Structure -->
+    <div class="demo-section">
+      <h2>1. Basic Structure</h2>
+      <p>Standard card layout: image on top, followed by title and summary text inside <code>.card-body</code>.</p>
+      <div class="code-block">
+<span class="comment">&lt;!-- HTML Structure --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="string">"card"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;img</span> <span class="attr">class</span>=<span class="string">"card-image"</span> <span class="attr">src</span>=<span class="string">"..."</span> <span class="attr">alt</span>=<span class="string">"..."</span> <span class="tag">/&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="string">"card-body"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;h3</span> <span class="attr">class</span>=<span class="string">"card-title"</span><span class="tag">&gt;</span>Article Title<span class="tag">&lt;/h3&gt;</span>
+    <span class="tag">&lt;p</span> <span class="attr">class</span>=<span class="string">"card-summary"</span><span class="tag">&gt;</span>Summary text...<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+      </div>
+      <div class="demo-row">
+        <div class="card">
+          <img class="card-image"
+               src="https://picsum.photos/seed/article1/640/360"
+               alt="Sample article image">
+          <div class="card-body">
+            <h3 class="card-title">Building Scalable Design Systems with CSS Custom Properties</h3>
+            <p class="card-summary">Learn how to leverage CSS custom properties (variables) to build maintainable and scalable design systems that adapt to any project requirement.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-image"
+               src="https://picsum.photos/seed/article2/640/360"
+               alt="Sample article image">
+          <div class="card-body">
+            <h3 class="card-title">Modern CSS Layout Techniques You Should Know</h3>
+            <p class="card-summary">Explore Flexbox, Grid, and other modern CSS layout techniques that make responsive design simpler and more intuitive than ever before.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-image"
+               src="https://picsum.photos/seed/article3/640/360"
+               alt="Sample article image">
+          <div class="card-body">
+            <h3 class="card-title">A Complete Guide to CSS Variables</h3>
+            <p class="card-summary">CSS variables, also known as custom properties, allow you to store and reuse values throughout your stylesheets. This guide covers everything from basics to advanced patterns.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Text Truncation -->
+    <div class="demo-section">
+      <h2>2. Text Truncation</h2>
+      <p>Titles are clamped to <strong>2 lines</strong> and summaries to <strong>3 lines</strong> by default, controlled via <code>--card-title-max-lines</code> and <code>--card-summary-max-lines</code>.</p>
+      <div class="demo-row">
+        <div class="card">
+          <img class="card-image"
+               src="https://picsum.photos/seed/article4/640/360"
+               alt="Sample article image">
+          <div class="card-body">
+            <h3 class="card-title">This Is an Extremely Long Title That Demonstrates How the Card Component Handles Multi-Line Text Overflow Gracefully</h3>
+            <p class="card-summary">When the summary text exceeds the configured maximum number of lines, it gets truncated with an ellipsis. This ensures visual consistency across cards with varying content lengths. The truncation is handled purely through CSS, requiring no JavaScript logic.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-image"
+               src="https://picsum.photos/seed/article5/640/360"
+               alt="Short content example">
+          <div class="card-body">
+            <h3 class="card-title">Short Title</h3>
+            <p class="card-summary">Brief summary.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Hover Interaction -->
+    <div class="demo-section">
+      <h2>3. Hover Interaction</h2>
+      <p>Hover over any card above to see the shadow elevation and subtle upward translate effect — controlled via <code>--card-hover-box-shadow</code> and <code>--card-hover-transform</code>.</p>
+    </div>
+
+    <!-- Section 4: Responsive -->
+    <div class="demo-section">
+      <h2>4. Responsive Behavior</h2>
+      <p>Set <code>--card-width</code> to <code>100%</code> for a fluid layout. The <code>--card-max-width</code> variable ensures cards never exceed their container.</p>
+      <div class="demo-row">
+        <div class="card" style="--card-width: 100%; flex: 1; min-width: 260px;">
+          <img class="card-image"
+               src="https://picsum.photos/seed/article6/640/360"
+               alt="Responsive example">
+          <div class="card-body">
+            <h3 class="card-title">Responsive Card with Fluid Width</h3>
+            <p class="card-summary">This card uses --card-width: 100% and flex: 1 to fill available space while respecting min-width constraints for readability on small screens.</p>
+          </div>
+        </div>
+        <div class="card" style="--card-width: 100%; flex: 1; min-width: 260px;">
+          <img class="card-image"
+               src="https://picsum.photos/seed/article7/640/360"
+               alt="Responsive example">
+          <div class="card-body">
+            <h3 class="card-title">Another Fluid Card Example</h3>
+            <p class="card-summary">CSS custom properties make it easy to override individual design tokens on a per-instance basis without modifying the base stylesheet or adding modifier classes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

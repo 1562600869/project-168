@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Article Preview Card Component — CSS Class Name Documentation</title>
+  <link rel="stylesheet" href="card.css">
+  <style>
+    /* Documentation page styles (not part of the card component) */
+    :root {
+      --doc-bg:      #fafbfc;
+      --doc-text:    #24292f;
+      --doc-muted:   #57606a;
+      --doc-accent:  #0969da;
+      --doc-border:  #d0d7de;
+      --doc-code-bg: #f6f8fa;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--doc-bg);
+      color: var(--doc-text);
+      line-height: 1.7;
+    }
+    .doc-wrapper {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 48px 32px 80px;
+    }
+
+    /* ---- Header ---- */
+    .doc-header {
+      text-align: center;
+      margin-bottom: 56px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--doc-border);
+    }
+    .doc-header h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .doc-header .subtitle {
+      font-size: 16px;
+      color: var(--doc-muted);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--doc-accent);
+      color: #fff;
+      font-size: 12px;
+      padding: 2px 10px;
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+
+    /* ---- TOC ---- */
+    .toc {
+      background: var(--doc-code-bg);
+      border: 1px solid var(--doc-border);
+      border-radius: 8px;
+      padding: 20px 28px;
+      margin-bottom: 48px;
+    }
+    .toc h2 { font-size: 16px; margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; }
+    .toc li { margin-bottom: 4px; }
+    .toc a { color: var(--doc-accent); text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+
+    /* ---- Sections ---- */
+    section { margin-bottom: 48px; }
+    h2 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--doc-accent);
+      display: inline-block;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 24px 0 10px;
+    }
+    h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 16px 0 8px;
+    }
+    p { margin-bottom: 12px; }
+
+    /* ---- Inline code ---- */
+    code {
+      background: var(--doc-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: "SF Mono", "Fira Code", Consolas, monospace;
+      font-size: 0.9em;
+      color: #cf222e;
+    }
+
+    /* ---- Code blocks ---- */
+    pre {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 20px 24px;
+      border-radius: 8px;
+      font-family: "SF Mono", "Fira Code", Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.8;
+      overflow-x: auto;
+      margin: 12px 0 20px;
+    }
+    pre code {
+      background: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    .syn-tag    { color: #569cd6; }
+    .syn-attr   { color: #9cdcfe; }
+    .syn-str    { color: #ce9178; }
+    .syn-cmt    { color: #6a9955; }
+    .syn-prop   { color: #9cdcfe; }
+    .syn-val    { color: #b5cea8; }
+    .syn-sel    { color: #d7ba7d; }
+
+    /* ---- Tables ---- */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 24px;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 14px;
+      border: 1px solid var(--doc-border);
+    }
+    th {
+      background: var(--doc-code-bg);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    td code {
+      font-size: 0.85em;
+    }
+
+    /* ---- Diagram ---- */
+    .diagram {
+      background: #fff;
+      border: 1px solid var(--doc-border);
+      border-radius: 8px;
+      padding: 24px;
+      margin: 16px 0 24px;
+      font-family: "SF Mono", Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #333;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* ---- Callout ---- */
+    .callout {
+      background: #ddf4ff;
+      border-left: 4px solid var(--doc-accent);
+      padding: 14px 18px;
+      border-radius: 0 6px 6px 0;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+    .callout strong { color: var(--doc-accent); }
+
+    /* ---- Live Demo ---- */
+    .live-demo {
+      background: #fff;
+      border: 1px solid var(--doc-border);
+      border-radius: 8px;
+      padding: 32px;
+      margin: 16px 0 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+    }
+
+    /* ---- Footer ---- */
+    .doc-footer {
+      text-align: center;
+      color: var(--doc-muted);
+      font-size: 13px;
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--doc-border);
+    }
+  </style>
+</head>
+<body>
+  <div class="doc-wrapper">
+
+    <!-- ============ HEADER ============ -->
+    <header class="doc-header">
+      <h1>Article Preview Card Component</h1>
+      <p class="subtitle">CSS Class Name Usage Documentation</p>
+      <span class="badge">v1.0</span>
+    </header>
+
+    <!-- ============ TOC ============ -->
+    <nav class="toc">
+      <h2>Table of Contents</h2>
+      <ol>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#hierarchy">DOM Structure Hierarchy</a></li>
+        <li><a href="#classes">CSS Class Reference</a></li>
+        <li><a href="#variables">CSS Custom Properties (Style Variables)</a></li>
+        <li><a href="#usage">Usage Examples</a></li>
+        <li><a href="#customization">Customization Guide</a></li>
+        <li><a href="#demo">Live Demo</a></li>
+      </ol>
+    </nav>
+
+    <!-- ============ 1. OVERVIEW ============ -->
+    <section id="overview">
+      <h2>1. Overview</h2>
+      <p>
+        The <strong>Article Preview Card</strong> is a lightweight, reusable UI component for displaying article previews.
+        It consists of four primary CSS classes that define a clear visual hierarchy:
+      </p>
+      <ul style="padding-left:20px; margin-bottom:16px;">
+        <li><code>.card</code> — Root container with shadow, border-radius, and hover animation</li>
+        <li><code>.card-image</code> — Article thumbnail / hero image</li>
+        <li><code>.card-title</code> — Article headline with multi-line truncation</li>
+        <li><code>.card-summary</code> — Brief description text with multi-line truncation</li>
+      </ul>
+      <p>
+        All visual properties are driven by <strong>CSS Custom Properties</strong> (variables), making the component fully theme-able without modifying the base stylesheet.
+      </p>
+    </section>
+
+    <!-- ============ 2. HIERARCHY ============ -->
+    <section id="hierarchy">
+      <h2>2. DOM Structure Hierarchy</h2>
+      <p>The following diagram illustrates the parent-child nesting relationship between the CSS classes:</p>
+
+      <div class="diagram">.card                              ← Root container
+├── .card-image                    ← Image element (&lt;img&gt;)
+└── .card-body                     ← Content wrapper (padding + layout)
+    ├── .card-title                ← Article heading (&lt;h3&gt;)
+    └── .card-summary              ← Article excerpt (&lt;p&gt;)</div>
+
+      <h3>HTML Skeleton</h3>
+<pre><code><span class="syn-tag">&lt;div</span> <span class="syn-attr">class</span>=<span class="syn-str">"card"</span><span class="syn-tag">&gt;</span>
+  <span class="syn-tag">&lt;img</span> <span class="syn-attr">class</span>=<span class="syn-str">"card-image"</span> <span class="syn-attr">src</span>=<span class="syn-str">"photo.jpg"</span> <span class="syn-attr">alt</span>=<span class="syn-str">"Article thumbnail"</span> <span class="syn-tag">/&gt;</span>
+  <span class="syn-tag">&lt;div</span> <span class="syn-attr">class</span>=<span class="syn-str">"card-body"</span><span class="syn-tag">&gt;</span>
+    <span class="syn-tag">&lt;h3</span> <span class="syn-attr">class</span>=<span class="syn-str">"card-title"</span><span class="syn-tag">&gt;</span>Article Title Here<span class="syn-tag">&lt;/h3&gt;</span>
+    <span class="syn-tag">&lt;p</span> <span class="syn-attr">class</span>=<span class="syn-str">"card-summary"</span><span class="syn-tag">&gt;</span>A brief summary of the article...<span class="syn-tag">&lt;/p&gt;</span>
+  <span class="syn-tag">&lt;/div&gt;</span>
+<span class="syn-tag">&lt;/div&gt;</span></code></pre>
+
+      <div class="callout">
+        <strong>Note:</strong> <code>.card-body</code> is a structural helper class that provides padding and vertical spacing (<code>--card-padding</code> and <code>--card-gap</code>) for the text content area. It is not a standalone component.
+      </div>
+    </section>
+
+    <!-- ============ 3. CLASSES ============ -->
+    <section id="classes">
+      <h2>3. CSS Class Reference</h2>
+
+      <h3><code>.card</code></h3>
+      <table>
+        <tr><th>Property</th><th>Value</th><th>Variable</th></tr>
+        <tr><td>width</td><td><code>320px</code></td><td><code>--card-width</code></td></tr>
+        <tr><td>max-width</td><td><code>100%</code></td><td><code>--card-max-width</code></td></tr>
+        <tr><td>background</td><td><code>#ffffff</code></td><td><code>--card-bg-color</code></td></tr>
+        <tr><td>border-radius</td><td><code>8px</code></td><td><code>--card-border-radius</code></td></tr>
+        <tr><td>border</td><td><code>1px solid #e8e8e8</code></td><td><code>--card-border</code></td></tr>
+        <tr><td>box-shadow</td><td><code>0 2px 8px rgba(0,0,0,0.1)</code></td><td><code>--card-box-shadow</code></td></tr>
+        <tr><td>overflow</td><td><code>hidden</code></td><td><code>--card-overflow</code></td></tr>
+        <tr><td>display</td><td><code>flex; flex-direction: column</code></td><td>—</td></tr>
+        <tr><td>transition</td><td><code>box-shadow 0.25s, transform 0.25s</code></td><td><code>--card-transition</code></td></tr>
+      </table>
+      <h4>Hover State (<code>.card:hover</code>)</h4>
+      <table>
+        <tr><th>Property</th><th>Value</th><th>Variable</th></tr>
+        <tr><td>box-shadow</td><td><code>0 4px 16px rgba(0,0,0,0.15)</code></td><td><code>--card-hover-box-shadow</code></td></tr>
+        <tr><td>transform</td><td><code>translateY(-2px)</code></td><td><code>--card-hover-transform</code></td></tr>
+      </table>
+
+      <h3><code>.card-image</code></h3>
+      <table>
+        <tr><th>Property</th><th>Value</th><th>Variable</th></tr>
+        <tr><td>width</td><td><code>100%</code></td><td><code>--card-image-width</code></td></tr>
+        <tr><td>height</td><td><code>180px</code></td><td><code>--card-image-height</code></td></tr>
+        <tr><td>object-fit</td><td><code>cover</code></td><td><code>--card-image-object-fit</code></td></tr>
+        <tr><td>border-radius</td><td><code>0</code></td><td><code>--card-image-border-radius</code></td></tr>
+        <tr><td>margin-bottom</td><td><code>0</code></td><td><code>--card-image-margin-bottom</code></td></tr>
+      </table>
+
+      <h3><code>.card-body</code></h3>
+      <table>
+        <tr><th>Property</th><th>Value</th><th>Variable</th></tr>
+        <tr><td>padding</td><td><code>16px</code></td><td><code>--card-padding</code></td></tr>
+        <tr><td>display</td><td><code>flex; flex-direction: column</code></td><td>—</td></tr>
+        <tr><td>gap</td><td><code>12px</code></td><td><code>--card-gap</code></td></tr>
+      </table>
+
+      <h3><code>.card-title</code></h3>
+      <table>
+        <tr><th>Property</th><th>Value</th><th>Variable</th></tr>
+        <tr><td>font-size</td><td><code>18px</code></td><td><code>--card-title-font-size</code></td></tr>
+        <tr><td>font-weight</td><td><code>600</code></td><td><code>--card-title-font-weight</code></td></tr>
+        <tr><td>color</td><td><code>#1a1a1a</code></td><td><code>--card-title-color</code></td></tr>
+        <tr><td>line-height</td><td><code>1.4</code></td><td><code>--card-title-line-height</code></td></tr>
+        <tr><td>margin</td><td><code>0 0 8px 0</code></td><td><code>--card-title-margin</code></td></tr>
+        <tr><td>max lines</td><td><code>2</code> (truncated)</td><td><code>--card-title-max-lines</code></td></tr>
+      </table>
+
+      <h3><code>.card-summary</code></h3>
+      <table>
+        <tr><th>Property</th><th>Value</th><th>Variable</th></tr>
+        <tr><td>font-size</td><td><code>14px</code></td><td><code>--card-summary-font-size</code></td></tr>
+        <tr><td>font-weight</td><td><code>400</code></td><td><code>--card-summary-font-weight</code></td></tr>
+        <tr><td>color</td><td><code>#666666</code></td><td><code>--card-summary-color</code></td></tr>
+        <tr><td>line-height</td><td><code>1.6</code></td><td><code>--card-summary-line-height</code></td></tr>
+        <tr><td>margin</td><td><code>0</code></td><td><code>--card-summary-margin</code></td></tr>
+        <tr><td>max lines</td><td><code>3</code> (truncated)</td><td><code>--card-summary-max-lines</code></td></tr>
+      </table>
+    </section>
+
+    <!-- ============ 4. VARIABLES ============ -->
+    <section id="variables">
+      <h2>4. CSS Custom Properties (Style Variables)</h2>
+      <p>
+        All visual tokens are defined as CSS Custom Properties on the <code>:root</code> selector.
+        They can be overridden globally or per-instance by redefining them on a specific <code>.card</code> element.
+      </p>
+
+      <h3>Complete Variable Table</h3>
+      <table>
+        <thead>
+          <tr><th>Variable</th><th>Default</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="3" style="background:#f0f4ff;font-weight:600;">Card Container</td></tr>
+          <tr><td><code>--card-width</code></td><td><code>320px</code></td><td>Fixed card width</td></tr>
+          <tr><td><code>--card-max-width</code></td><td><code>100%</code></td><td>Maximum width constraint</td></tr>
+          <tr><td><code>--card-border-radius</code></td><td><code>8px</code></td><td>Corner rounding</td></tr>
+          <tr><td><code>--card-bg-color</code></td><td><code>#ffffff</code></td><td>Background fill color</td></tr>
+          <tr><td><code>--card-box-shadow</code></td><td><code>0 2px 8px rgba(0,0,0,0.1)</code></td><td>Default shadow</td></tr>
+          <tr><td><code>--card-hover-box-shadow</code></td><td><code>0 4px 16px rgba(0,0,0,0.15)</code></td><td>Hover state shadow</td></tr>
+          <tr><td><code>--card-padding</code></td><td><code>16px</code></td><td>Inner content padding (via .card-body)</td></tr>
+          <tr><td><code>--card-gap</code></td><td><code>12px</code></td><td>Vertical spacing between children (via .card-body)</td></tr>
+          <tr><td><code>--card-transition</code></td><td><code>box-shadow 0.25s ease, transform 0.25s ease</code></td><td>Animation timing</td></tr>
+          <tr><td><code>--card-hover-transform</code></td><td><code>translateY(-2px)</code></td><td>Hover translate effect</td></tr>
+          <tr><td><code>--card-border</code></td><td><code>1px solid #e8e8e8</code></td><td>Border style</td></tr>
+          <tr><td><code>--card-overflow</code></td><td><code>hidden</code></td><td>Overflow behavior</td></tr>
+
+          <tr><td colspan="3" style="background:#f0f4ff;font-weight:600;">Image</td></tr>
+          <tr><td><code>--card-image-width</code></td><td><code>100%</code></td><td>Image width</td></tr>
+          <tr><td><code>--card-image-height</code></td><td><code>180px</code></td><td>Fixed image height</td></tr>
+          <tr><td><code>--card-image-object-fit</code></td><td><code>cover</code></td><td>Image scaling mode</td></tr>
+          <tr><td><code>--card-image-border-radius</code></td><td><code>0</code></td><td>Image corner rounding</td></tr>
+          <tr><td><code>--card-image-margin-bottom</code></td><td><code>0</code></td><td>Space below image</td></tr>
+
+          <tr><td colspan="3" style="background:#f0f4ff;font-weight:600;">Title</td></tr>
+          <tr><td><code>--card-title-font-size</code></td><td><code>18px</code></td><td>Title text size</td></tr>
+          <tr><td><code>--card-title-font-weight</code></td><td><code>600</code></td><td>Title text weight (semi-bold)</td></tr>
+          <tr><td><code>--card-title-color</code></td><td><code>#1a1a1a</code></td><td>Title text color</td></tr>
+          <tr><td><code>--card-title-line-height</code></td><td><code>1.4</code></td><td>Title line height multiplier</td></tr>
+          <tr><td><code>--card-title-margin</code></td><td><code>0 0 8px 0</code></td><td>Title outer margin</td></tr>
+          <tr><td><code>--card-title-max-lines</code></td><td><code>2</code></td><td>Max visible lines before truncation</td></tr>
+
+          <tr><td colspan="3" style="background:#f0f4ff;font-weight:600;">Summary</td></tr>
+          <tr><td><code>--card-summary-font-size</code></td><td><code>14px</code></td><td>Summary text size</td></tr>
+          <tr><td><code>--card-summary-font-weight</code></td><td><code>400</code></td><td>Summary text weight (regular)</td></tr>
+          <tr><td><code>--card-summary-color</code></td><td><code>#666666</code></td><td>Summary text color</td></tr>
+          <tr><td><code>--card-summary-line-height</code></td><td><code>1.6</code></td><td>Summary line height multiplier</td></tr>
+          <tr><td><code>--card-summary-margin</code></td><td><code>0</code></td><td>Summary outer margin</td></tr>
+          <tr><td><code>--card-summary-max-lines</code></td><td><code>3</code></td><td>Max visible lines before truncation</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ============ 5. USAGE ============ -->
+    <section id="usage">
+      <h2>5. Usage Examples</h2>
+
+      <h3>5.1 Basic Usage</h3>
+<pre><code><span class="syn-cmt">&lt;!-- Include the stylesheet --&gt;</span>
+<span class="syn-tag">&lt;link</span> <span class="syn-attr">rel</span>=<span class="syn-str">"stylesheet"</span> <span class="syn-attr">href</span>=<span class="syn-str">"card.css"</span><span class="syn-tag"> /&gt;</span>
+
+<span class="syn-cmt">&lt;!-- Card markup --&gt;</span>
+<span class="syn-tag">&lt;div</span> <span class="syn-attr">class</span>=<span class="syn-str">"card"</span><span class="syn-tag">&gt;</span>
+  <span class="syn-tag">&lt;img</span> <span class="syn-attr">class</span>=<span class="syn-str">"card-image"</span> <span class="syn-attr">src</span>=<span class="syn-str">"photo.jpg"</span> <span class="syn-attr">alt</span>=<span class="syn-str">"..."</span> <span class="syn-tag">/&gt;</span>
+  <span class="syn-tag">&lt;div</span> <span class="syn-attr">class</span>=<span class="syn-str">"card-body"</span><span class="syn-tag">&gt;</span>
+    <span class="syn-tag">&lt;h3</span> <span class="syn-attr">class</span>=<span class="syn-str">"card-title"</span><span class="syn-tag">&gt;</span>Title<span class="syn-tag">&lt;/h3&gt;</span>
+    <span class="syn-tag">&lt;p</span> <span class="syn-attr">class</span>=<span class="syn-str">"card-summary"</span><span class="syn-tag">&gt;</span>Summary text...<span class="syn-tag">&lt;/p&gt;</span>
+  <span class="syn-tag">&lt;/div&gt;</span>
+<span class="syn-tag">&lt;/div&gt;</span></code></pre>
+
+      <h3>5.2 Grid Layout</h3>
+<pre><code><span class="syn-cmt">/* Parent grid container */</span>
+<span class="syn-sel">.card-grid</span> {
+  <span class="syn-prop">display</span>: <span class="syn-val">grid</span>;
+  <span class="syn-prop">grid-template-columns</span>: <span class="syn-val">repeat(auto-fill, minmax(300px, 1fr))</span>;
+  <span class="syn-prop">gap</span>: <span class="syn-val">24px</span>;
+}
+
+<span class="syn-cmt">/* Override card width for grid context */</span>
+<span class="syn-sel">.card-grid .card</span> {
+  <span class="syn-prop">--card-width</span>: <span class="syn-val">100%</span>;
+}</code></pre>
+
+      <h3>5.3 Card Without Image</h3>
+<pre><code><span class="syn-cmt">&lt;!-- Omit .card-image for a text-only card --&gt;</span>
+<span class="syn-tag">&lt;div</span> <span class="syn-attr">class</span>=<span class="syn-str">"card"</span><span class="syn-tag">&gt;</span>
+  <span class="syn-tag">&lt;div</span> <span class="syn-attr">class</span>=<span class="syn-str">"card-body"</span><span class="syn-tag">&gt;</span>
+    <span class="syn-tag">&lt;h3</span> <span class="syn-attr">class</span>=<span class="syn-str">"card-title"</span><span class="syn-tag">&gt;</span>Title Only<span class="syn-tag">&lt;/h3&gt;</span>
+    <span class="syn-tag">&lt;p</span> <span class="syn-attr">class</span>=<span class="syn-str">"card-summary"</span><span class="syn-tag">&gt;</span>No image variant.<span class="syn-tag">&lt;/p&gt;</span>
+  <span class="syn-tag">&lt;/div&gt;</span>
+<span class="syn-tag">&lt;/div&gt;</span></code></pre>
+    </section>
+
+    <!-- ============ 6. CUSTOMIZATION ============ -->
+    <section id="customization">
+      <h2>6. Customization Guide</h2>
+
+      <h3>6.1 Global Theme Override</h3>
+      <p>Redefine variables on <code>:root</code> to change the default appearance across all cards:</p>
+<pre><code><span class="syn-sel">:root</span> {
+  <span class="syn-prop">--card-bg-color</span>:         <span class="syn-val">#1e1e2e</span>;     <span class="syn-cmt">/* Dark mode background */</span>
+  <span class="syn-prop">--card-title-color</span>:      <span class="syn-val">#e0e0e0</span>;     <span class="syn-cmt">/* Light text on dark bg */</span>
+  <span class="syn-prop">--card-summary-color</span>:    <span class="syn-val">#a0a0a0</span>;
+  <span class="syn-prop">--card-border</span>:           <span class="syn-val">1px solid #333</span>;
+  <span class="syn-prop">--card-box-shadow</span>:       <span class="syn-val">0 2px 8px rgba(0,0,0,0.4)</span>;
+}</code></pre>
+
+      <h3>6.2 Per-Instance Override</h3>
+      <p>Apply inline styles or a modifier class to customize a single card:</p>
+<pre><code><span class="syn-cmt">&lt;!-- Inline override --&gt;</span>
+<span class="syn-tag">&lt;div</span> <span class="syn-attr">class</span>=<span class="syn-str">"card"</span> <span class="syn-attr">style</span>=<span class="syn-str">"
+  --card-border-radius: 16px;
+  --card-image-height: 240px;
+  --card-title-font-size: 22px;
+"</span><span class="syn-tag">&gt;</span>
+  ...
+<span class="syn-tag">&lt;/div&gt;</span>
+
+<span class="syn-cmt">&lt;!-- Class-based override --&gt;</span>
+<span class="syn-tag">&lt;div</span> <span class="syn-attr">class</span>=<span class="syn-str">"card card--compact"</span><span class="syn-tag">&gt;</span>
+  ...
+<span class="syn-tag">&lt;/div&gt;</span>
+
+<span class="syn-sel">.card--compact</span> {
+  <span class="syn-prop">--card-padding</span>:          <span class="syn-val">10px</span>;
+  <span class="syn-prop">--card-gap</span>:              <span class="syn-val">6px</span>;
+  <span class="syn-prop">--card-title-font-size</span>:  <span class="syn-val">15px</span>;
+  <span class="syn-prop">--card-summary-font-size</span>:<span class="syn-val">12px</span>;
+  <span class="syn-prop">--card-image-height</span>:     <span class="syn-val">120px</span>;
+}</code></pre>
+
+      <h3>6.3 Responsive Adjustments</h3>
+<pre><code><span class="syn-sel">@media</span> (<span class="syn-prop">max-width</span>: <span class="syn-val">640px</span>) {
+  <span class="syn-sel">:root</span> {
+    <span class="syn-prop">--card-width</span>:            <span class="syn-val">100%</span>;
+    <span class="syn-prop">--card-image-height</span>:     <span class="syn-val">200px</span>;
+    <span class="syn-prop">--card-title-font-size</span>:  <span class="syn-val">16px</span>;
+  }
+}</code></pre>
+    </section>
+
+    <!-- ============ 7. LIVE DEMO ============ -->
+    <section id="demo">
+      <h2>7. Live Demo</h2>
+      <p>The cards below are rendered using the unmodified <code>card.css</code> stylesheet:</p>
+      <div class="live-demo">
+        <div class="card">
+          <img class="card-image"
+               src="https://picsum.photos/seed/doc1/640/360"
+               alt="Demo image">
+          <div class="card-body">
+            <h3 class="card-title">Understanding CSS Custom Properties</h3>
+            <p class="card-summary">CSS custom properties (variables) provide a powerful way to manage reusable values in your stylesheets, enabling dynamic theming and consistent design tokens.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-image"
+               src="https://picsum.photos/seed/doc2/640/360"
+               alt="Demo image">
+          <div class="card-body">
+            <h3 class="card-title">Building Component Libraries with Pure CSS</h3>
+            <p class="card-summary">Learn how to create a maintainable component library without any JavaScript framework dependency, using only semantic HTML and well-structured CSS classes.</p>
+          </div>
+        </div>
+      </div>
+
+      <p>And here is a <strong>dark theme</strong> variant using per-instance variable overrides:</p>
+      <div class="live-demo" style="background:#1a1a2e;">
+        <div class="card" style="
+          --card-bg-color: #2a2a3e;
+          --card-title-color: #e8e8f0;
+          --card-summary-color: #a0a0b8;
+          --card-border: 1px solid #3a3a50;
+          --card-box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+          --card-hover-box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+        ">
+          <img class="card-image"
+               src="https://picsum.photos/seed/doc3/640/360"
+               alt="Demo image">
+          <div class="card-body">
+            <h3 class="card-title">Dark Theme Card Example</h3>
+            <p class="card-summary">This card uses overridden CSS custom properties to achieve a dark color scheme without any additional CSS classes or stylesheets.</p>
+          </div>
+        </div>
+
+        <div class="card" style="
+          --card-bg-color: #2a2a3e;
+          --card-title-color: #e8e8f0;
+          --card-summary-color: #a0a0b8;
+          --card-border: 1px solid #3a3a50;
+          --card-box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+          --card-hover-box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+          --card-border-radius: 16px;
+          --card-image-height: 140px;
+        ">
+          <img class="card-image"
+               src="https://picsum.photos/seed/doc4/640/360"
+               alt="Demo image">
+          <div class="card-body">
+            <h3 class="card-title">Customized Border Radius & Image Height</h3>
+            <p class="card-summary">Demonstrates how individual tokens like --card-border-radius and --card-image-height can be overridden independently on a per-card basis.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="doc-footer">
+      <p>Article Preview Card Component — CSS Class Name Documentation &middot; v1.0</p>
+    </footer>
+
+  </div>
+</body>
+</html>

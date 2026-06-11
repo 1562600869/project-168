@@ -1,0 +1,112 @@
+/* ============================================
+   Article Preview Card Component - CSS Styles
+   ============================================ */
+
+/* ----- CSS Custom Properties (Design Tokens) ----- */
+:root {
+  /* Card Layout */
+  --card-width:             320px;
+  --card-max-width:         100%;
+  --card-border-radius:     8px;
+  --card-bg-color:          #ffffff;
+  --card-box-shadow:        0 2px 8px rgba(0, 0, 0, 0.1);
+  --card-hover-box-shadow:  0 4px 16px rgba(0, 0, 0, 0.15);
+  --card-padding:           16px;
+  --card-gap:               12px;
+  --card-transition:        box-shadow 0.25s ease, transform 0.25s ease;
+  --card-hover-transform:   translateY(-2px);
+  --card-border:            1px solid #e8e8e8;
+  --card-overflow:          hidden;
+
+  /* Card Image */
+  --card-image-height:        180px;
+  --card-image-object-fit:    cover;
+  --card-image-border-radius: 0;
+  --card-image-margin-bottom: 0;
+  --card-image-width:         100%;
+
+  /* Card Title */
+  --card-title-font-size:   18px;
+  --card-title-font-weight: 600;
+  --card-title-color:       #1a1a1a;
+  --card-title-line-height: 1.4;
+  --card-title-margin:      0 0 8px 0;
+  --card-title-max-lines:   2;
+
+  /* Card Summary */
+  --card-summary-font-size:   14px;
+  --card-summary-font-weight: 400;
+  --card-summary-color:       #666666;
+  --card-summary-line-height: 1.6;
+  --card-summary-margin:      0;
+  --card-summary-max-lines:   3;
+}
+
+/* ----- .card — Root Container ----- */
+.card {
+  width:          var(--card-width);
+  max-width:      var(--card-max-width);
+  background:     var(--card-bg-color);
+  border-radius:  var(--card-border-radius);
+  border:         var(--card-border);
+  box-shadow:     var(--card-box-shadow);
+  overflow:       var(--card-overflow);
+  transition:     var(--card-transition);
+  display:        flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  box-shadow: var(--card-hover-box-shadow);
+  transform:  var(--card-hover-transform);
+}
+
+/* ----- .card-image — Image Area ----- */
+.card-image {
+  width:          var(--card-image-width);
+  height:         var(--card-image-height);
+  object-fit:     var(--card-image-object-fit);
+  border-radius:  var(--card-image-border-radius);
+  margin-bottom:  var(--card-image-margin-bottom);
+  display:        block;
+}
+
+/* ----- .card-body — Text Content Wrapper ----- */
+.card-body {
+  padding: var(--card-padding);
+  display: flex;
+  flex-direction: column;
+  gap:     var(--card-gap);
+}
+
+/* ----- .card-title — Article Title ----- */
+.card-title {
+  font-size:    var(--card-title-font-size);
+  font-weight:  var(--card-title-font-weight);
+  color:        var(--card-title-color);
+  line-height:  var(--card-title-line-height);
+  margin:       var(--card-title-margin);
+
+  /* Multi-line text truncation */
+  display:           -webkit-box;
+  -webkit-line-clamp: var(--card-title-max-lines);
+  -webkit-box-orient: vertical;
+  overflow:          hidden;
+  text-overflow:     ellipsis;
+}
+
+/* ----- .card-summary — Article Summary ----- */
+.card-summary {
+  font-size:    var(--card-summary-font-size);
+  font-weight:  var(--card-summary-font-weight);
+  color:        var(--card-summary-color);
+  line-height:  var(--card-summary-line-height);
+  margin:       var(--card-summary-margin);
+
+  /* Multi-line text truncation */
+  display:           -webkit-box;
+  -webkit-line-clamp: var(--card-summary-max-lines);
+  -webkit-box-orient: vertical;
+  overflow:          hidden;
+  text-overflow:     ellipsis;
+}
